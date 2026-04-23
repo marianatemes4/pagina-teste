@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha Primeira Página Web - UNIPLAC</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background-color: #fdfbe2; /* Tom de creme suave igual à imagem */
+            font-family: 'Times New Roman', Times, serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            text-align: center;
+        }
+
+        h1 {
+            color: blue;
+            margin-bottom: 5px;
+        }
+
+        .icon-container {
+            margin: 20px 0;
+        }
+
+        /* Estilo e Animação dos Ícones */
+        .fun-icon {
+            font-size: 3rem;
+            margin: 0 15px;
+            display: inline-block;
+            transition: transform 0.3s;
+        }
+
+        /* Cores variadas para os ícones */
+        .purple { color: #8a2be2; }
+        .green { color: #2ecc71; }
+        .orange { color: #e67e22; }
+
+        /* Animação: Girar continuamente */
+        .spin {
+            animation: spinAnimation 3s linear infinite;
+        }
+
+        /* Animação: Flutuar (mover para cima e para baixo) */
+        .bounce {
+            animation: bounceAnimation 2s ease-in-out infinite;
+        }
+
+        @keyframes spinAnimation {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes bounceAnimation {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .text-block {
+            font-size: 1.5rem;
+            max-width: 800px;
+            margin: 10px 0;
+        }
+
+        .interactive-section {
+            margin-top: 30px;
+            padding: 20px;
+            border: 1px solid #ccc;
+            background-color: #eee;
+        }
+
+        button {
+            margin: 5px;
+            cursor: pointer;
+        }
+
+        #user-icon {
+            font-size: 3rem;
+            color: green;
+            display: block;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1 id="main-title">Olá, Mundo!</h1>
+    
+    <p style="font-size: 0.8rem;">Ícones Divertidos:</p>
+    <div class="icon-container">
+        <i class="fa-solid fa-ghost fun-icon purple spin"></i>
+        <i class="fa-solid fa-rocket fun-icon orange bounce"></i>
+        <i class="fa-solid fa-pizza-slice fun-icon green spin"></i>
+        <i class="fa-solid fa-robot fun-icon purple bounce"></i>
+    </div>
+
+    <div class="text-block">
+        Esta é minha primeira página web no curso de sistemas de informação UNIPLAC.
+    </div>
+    <div class="text-block">
+        Esta é minha primeira página web no curso de sistemas de informação UNIPLAC.
+    </div>
+
+    <div class="interactive-section">
+        <p id="greeting">Olá, Visitante! 👍</p>
+        <i class="fa-solid fa-user-astronaut" id="user-icon"></i>
+        
+        <input type="text" id="nameInput" placeholder="Digite seu nome">
+        <button onclick="updateName()">Atualizar nome</button>
+        
+        <br><br>
+        <button onclick="countClicks()">Clique aqui!</button>
+        <p>Cliques: <span id="counter">0</span></p>
+        
+        <button onclick="changeTitleColor()">Mudar cor do título</button>
+    </div>
+
+    <script>
+        let clicks = 0;
+
+        function updateName() {
+            const name = document.getElementById('nameInput').value;
+            const greeting = document.getElementById('greeting');
+            if (name) {
+                greeting.innerText = `Olá, ${name}! 👍`;
+            }
+        }
+
+        function countClicks() {
+            clicks++;
+            document.getElementById('counter').innerText = clicks;
+        }
+
+        function changeTitleColor() {
+            const title = document.getElementById('main-title');
+            const colors = ['blue', 'red', 'green', 'purple', 'orange'];
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            title.style.color = randomColor;
+        }
+    </script>
+
+</body>
+</html>

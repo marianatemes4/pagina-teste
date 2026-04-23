@@ -1,0 +1,59 @@
+body {
+background-color: #c1e9ff;
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+text-align: center;
+padding: 50px;
+overflow-x: hidden;
+}
+
+.icon-box {
+display: flex;
+justify-content: center;
+gap: 30px;
+margin: 40px 0;
+}
+
+.fun-icon {
+font-size: 4rem;
+transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+cursor: pointer;
+display: inline-block;
+}
+
+.floating {
+animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+0% { transform: translateY(0px) rotate(0deg); }
+50% { transform: translateY(-20px) rotate(10deg); }
+100% { transform: translateY(0px) rotate(0deg); }
+}
+
+.active-spin {
+transform: scale(1.5) rotate(360deg) !important;
+color: #ff4757 !important;
+}
+
+.panel {
+background: white;
+padding: 20px;
+border-radius: 15px;
+box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+display: inline-block;
+}
+
+button {
+padding: 10px 20px;
+border: none;
+border-radius: 5px;
+background: #2f3542;
+color: white;
+cursor: pointer;
+transition: 0.3s;
+}
+
+button:hover {
+background: #57606f;
+transform: translateY(-2px);
+}
